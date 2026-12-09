@@ -143,6 +143,10 @@
       } else if (!state.bacId && bacList[0]) {
         state.bacId = bacList[0].id;
       }
+    } else if (route === 'revision-brevet') {
+      state.view = 'revision-brevet';
+    } else if (route === 'revision-bac') {
+      state.view = 'revision-bac';
     } else if (route === 'methodes') {
       state.view = 'methodes';
       if (params.get('tab')) state.methodTab = params.get('tab');
@@ -150,6 +154,10 @@
       if (params.get('lab')) state.labTab = params.get('lab');
     } else {
       state.view = 'home';
+    }
+
+    if (state.view !== 'revision-brevet' && state.view !== 'revision-bac' && window.THEOREME.game) {
+      window.THEOREME.game.cleanup();
     }
 
     renderApp();
@@ -176,11 +184,13 @@
   function renderHeader() {
     var navItems = [
       { id: 'home', label: 'Accueil', hash: '#/' },
-      { id: 'cours', label: 'Cours (6e → Expertes)', hash: '#/cours/' + state.level },
+      { id: 'cours', label: 'Cours', hash: '#/cours/' + state.level },
       { id: 'exercices', label: 'Exercices', hash: '#/exercices' },
+      { id: 'revision-brevet', label: '🎮 Révision Brevet', hash: '#/revision-brevet', game: true },
+      { id: 'revision-bac', label: '🏆 Révision Bac', hash: '#/revision-bac', game: true },
       { id: 'brevet', label: 'Annales Brevet', hash: '#/brevet' },
       { id: 'bac', label: 'Annales Bac', hash: '#/bac' },
-      { id: 'methodes', label: 'Méthodes & Outils', hash: '#/methodes' }
+      { id: 'methodes', label: 'Méthodes', hash: '#/methodes' }
     ];
 
     return '<header class="site-header">' +
@@ -189,12 +199,12 @@
       '    <span class="brand-mark">∀</span>' +
       '    <span class="brand-text">' +
       '      <span class="brand-name">Théorème</span>' +
-      '      <span class="brand-sub">Collège → Terminale Maths Expertes</span>' +
+      '      <span class="brand-sub">6e → Tle Maths Expertes</span>' +
       '    </span>' +
       '  </button>' +
       '  <nav class="primary-nav ' + (state.mobileNavOpen ? 'mobile-open' : '') + '" aria-label="Navigation principale">' +
       navItems.map(function (it) {
-        return '<button class="nav-btn ' + (state.view === it.id ? 'active' : '') + '" data-nav="' + it.hash + '">' + it.label + '</button>';
+        return '<button class="nav-btn ' + (it.game ? 'nav-btn-game ' : '') + (state.view === it.id ? 'active' : '') + '" data-nav="' + it.hash + '">' + it.label + '</button>';
       }).join('') +
       '  </nav>' +
       '  <div class="header-actions">' +
@@ -257,20 +267,43 @@
       '  <p class="hero-lead">Une encyclopédie complète sur fond blanc, claire et sans distraction : tous les cours rigoureusement démontrés, des exercices gradués jusqu’au niveau passerelle CPGE, un atelier d’entraînement infini et des annales intégrales du Brevet et du Bac entièrement rédigées et décomposées question par question.</p>' +
       '  <div class="hero-cta-row">' +
       '    <button class="btn btn-primary" data-nav="#/cours/tle-spe">Explorer les cours</button>' +
-      '    <button class="btn btn-accent" data-nav="#/bac">Annales du Bac décomposées</button>' +
-      '    <button class="btn btn-outline" data-nav="#/brevet">Annales du Brevet (DNB)</button>' +
-      '    <button class="btn btn-outline" data-nav="#/exercices?tab=generator">Atelier infini</button>' +
+      '    <button class="btn btn-accent" data-nav="#/revision-brevet">🎮 Jeu Révision Brevet</button>' +
+      '    <button class="btn btn-accent" data-nav="#/revision-bac">🏆 Jeu Révision Bac</button>' +
+      '    <button class="btn btn-outline" data-nav="#/bac">Annales Bac</button>' +
+      '    <button class="btn btn-outline" data-nav="#/brevet">Annales Brevet</button>' +
       '  </div>' +
       '  <div class="stats-strip">' +
-      '    <div class="stat-cell"><span class="stat-value">' + totalCourses + '</span><span class="stat-label">Chapitres complets (9 niveaux)</span></div>' +
+      '    <div class="stat-cell"><span class="stat-value">' + totalCourses + '</span><span class="stat-label">Chapitres clairs (9 niveaux)</span></div>' +
       '    <div class="stat-cell"><span class="stat-value">' + totalEx + ' + ∞</span><span class="stat-label">Exercices gradués & générateur</span></div>' +
-      '    <div class="stat-cell"><span class="stat-value">' + (totalBrevet + totalBac) + ' sujets</span><span class="stat-label">' + totalAnnaleQ + ' questions Brevet & Bac décomposées</span></div>' +
-      '    <div class="stat-cell"><span class="stat-value">' + S().getMasteredCount() + '/' + totalCourses + '</span><span class="stat-label">Chapitres maîtrisés · ' + S().getDoneExercisesCount() + ' exos faits</span></div>' +
+      '    <div class="stat-cell"><span class="stat-value">20 niveaux</span><span class="stat-label">Jeux Révision Brevet & Bac (vies + Boss)</span></div>' +
+      '    <div class="stat-cell"><span class="stat-value">' + (totalBrevet + totalBac) + ' sujets</span><span class="stat-label">' + totalAnnaleQ + ' questions d’annales décomposées</span></div>' +
       '  </div>' +
       '</section>' +
 
       '<section class="home-section">' +
-      '  <div class="section-header"><div><h2>Parcours par niveau</h2><p class="section-sub">Chaque chapitre réunit définitions, théorèmes, démonstrations exigibles, méthodes, pièges de jury et prolongements vers le supérieur.</p></div></div>' +
+      '  <div class="section-header"><div><h2>🎮 Jeux de Révision — Brevet & Bac</h2><p class="section-sub">Révise en jouant : 10 niveaux progressifs + Boss Final, 3 vies (♥), séries combo, jokers, Mode Survie infini et Carnet d’erreurs.</p></div></div>' +
+      '  <div class="annales-spotlight">' +
+      '    <div class="spotlight-card" style="border-top:4px solid #1d4ed8;">' +
+      '      <div>' +
+      '        <div class="spotlight-kicker">Collège · 10 Niveaux + Boss · 80 questions DNB + Survie</div>' +
+      '        <h3>🎮 Révision Brevet — L’Ascension du DNB</h3>' +
+      '        <p style="font-size:0.9rem;color:var(--ink-secondary);">Fractions, arithmétique, proportionnalité, calcul littéral, fonctions, Pythagore, Thalès, trigonométrie, probabilités & Scratch — passe chaque niveau sans perdre tes vies et affronte le Boss Final Mention Très Bien !</p>' +
+      '      </div>' +
+      '      <div><button class="btn btn-primary btn-sm" data-nav="#/revision-brevet">Lancer Révision Brevet →</button></div>' +
+      '    </div>' +
+      '    <div class="spotlight-card" style="border-top:4px solid #7c3aed;">' +
+      '      <div>' +
+      '        <div class="spotlight-kicker">Terminale · 10 Niveaux + Boss · 80 questions Bac + Survie</div>' +
+      '        <h3>🏆 Révision Bac — Objectif 20/20</h3>' +
+      '        <p style="font-size:0.9rem;color:var(--ink-secondary);">Suites, limites, dérivation, ln/exp, intégrales & IPP, équations différentielles, espace 3D, probabilités, Maths Expertes (complexes, Bézout, matrices) — débloque les étoiles et vaincs le Jury du Bac !</p>' +
+      '      </div>' +
+      '      <div><button class="btn btn-accent btn-sm" data-nav="#/revision-bac">Lancer Révision Bac →</button></div>' +
+      '    </div>' +
+      '  </div>' +
+      '</section>' +
+
+      '<section class="home-section">' +
+      '  <div class="section-header"><div><h2>Parcours par niveau</h2><p class="section-sub">Des cours clairs, progressifs et faciles à comprendre, avec exemples concrets, méthodes pas-à-pas, pièges à éviter et prolongements optionnels.</p></div></div>' +
       '  <div class="level-group-title">Collège · Cycle 3 & Cycle 4 (Objectif Mention Très Bien au Brevet)</div>' +
       '  <div class="level-grid">' + collegeLevels.map(levelCardHtml).join('') + '</div>' +
       '  <div class="level-group-title">Lycée Général · Tronc Commun, Spécialité & Maths Expertes (Objectif 20/20 au Bac & CPGE)</div>' +
@@ -344,58 +377,65 @@
       '</main>';
   }
 
-  function renderCourseBlock(b) {
+  function cleanBlockTitle(title) {
+    return String(title || '')
+      .replace(/^(Définition|Théorème|Propriété|Méthode|Exemple résolu|Exemple|Piège classique\s*&\s*Vigilance jury|Piège classique|Vigilance jury|Note de l['’]Agrégé|Prolongement)\s*[—–:\-]\s*/i, '')
+      .trim();
+  }
+
+  function renderCourseBlock(b, isCollege) {
     if (!b) return '';
+    var title = cleanBlockTitle(b.title);
     switch (b.type) {
       case 'prose':
         return '<div style="margin:0.8rem 0;">' + M().renderRichText(b.content) + '</div>';
 
       case 'definition':
         return '<div class="math-block block-definition">' +
-          '<div class="math-block-head"><div class="math-block-title"><span class="math-block-kind">Définition</span>' + M().renderMathInline(b.title || '') + '</div></div>' +
+          '<div class="math-block-head"><div class="math-block-title"><span class="math-block-kind">' + (isCollege ? 'À connaître' : 'Définition') + '</span>' + M().renderMathInline(title) + '</div></div>' +
           '<div>' + M().renderRichText(b.content) + '</div></div>';
 
       case 'theorem':
         return '<div class="math-block block-theorem">' +
-          '<div class="math-block-head"><div class="math-block-title"><span class="math-block-kind">Théorème</span>' + M().renderMathInline(b.title || '') + '</div>' +
+          '<div class="math-block-head"><div class="math-block-title"><span class="math-block-kind">Théorème</span>' + M().renderMathInline(title) + '</div>' +
           (b.badge ? '<span class="meta-pill" style="background:#ffffff;color:var(--accent-deep);border-color:#bfdbfe;">' + M().escapeHtml(b.badge) + '</span>' : '') +
           '</div><div>' + M().renderRichText(b.content) + '</div></div>';
 
       case 'property':
         return '<div class="math-block block-property">' +
-          '<div class="math-block-head"><div class="math-block-title"><span class="math-block-kind">Propriété</span>' + M().renderMathInline(b.title || '') + '</div></div>' +
+          '<div class="math-block-head"><div class="math-block-title"><span class="math-block-kind">' + (isCollege ? 'Règle clé' : 'Propriété') + '</span>' + M().renderMathInline(title) + '</div></div>' +
           '<div>' + M().renderRichText(b.content) + '</div></div>';
 
       case 'proof':
         return '<details class="math-details block-proof" data-proof-box>' +
-          '<summary><span style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;"><span class="math-block-kind">Démonstration</span><span>' + M().renderMathInline(b.title || 'Preuve') + '</span>' +
+          '<summary><span style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;"><span class="math-block-kind">' + (isCollege ? 'Pourquoi ça marche ?' : 'Démonstration') + '</span><span>' + M().renderMathInline(title || 'Preuve') + '</span>' +
           (b.exigible ? '<span class="meta-pill" style="background:#ffffff;color:var(--proof-color);border-color:#a7f3d0;">Exigible</span>' : '') +
           '</span></summary>' +
           '<div class="math-details-body">' + M().renderRichText(b.content) + '<span class="qed-mark" title="Ce qu’il fallait démontrer">□</span></div></details>';
 
       case 'method':
         return '<div class="math-block block-method">' +
-          '<div class="math-block-head"><div class="math-block-title"><span class="math-block-kind">Méthode</span>' + M().renderMathInline(b.title || '') + '</div></div>' +
+          '<div class="math-block-head"><div class="math-block-title"><span class="math-block-kind">Méthode</span>' + M().renderMathInline(title) + '</div></div>' +
           (b.content ? '<div>' + M().renderRichText(b.content) + '</div>' : '') +
           (b.steps && b.steps.length ? '<ol class="method-steps">' + b.steps.map(function (st) { return '<li>' + M().renderRichText(st).replace(/^<p>|<\/p>$/g, '') + '</li>'; }).join('') + '</ol>' : '') +
           '</div>';
 
       case 'example':
         return '<div class="math-block block-example">' +
-          '<div class="math-block-head"><div class="math-block-title"><span class="math-block-kind">Exemple résolu</span>' + M().renderMathInline(b.title || '') + '</div></div>' +
+          '<div class="math-block-head"><div class="math-block-title"><span class="math-block-kind">Exemple</span>' + M().renderMathInline(title) + '</div></div>' +
           '<div class="example-statement">' + M().renderRichText(b.statement) + '</div>' +
-          '<details class="math-details" style="margin:0.4rem 0 0;border-color:var(--border-light);"><summary style="padding:0.55rem 0.85rem;font-size:0.86rem;color:var(--accent-deep);">Voir la rédaction complète de l’exemple</summary>' +
+          '<details class="math-details" style="margin:0.4rem 0 0;border-color:var(--border-light);"><summary style="padding:0.55rem 0.85rem;font-size:0.86rem;color:var(--accent-deep);">Voir la solution étape par étape</summary>' +
           '<div class="math-details-body">' + M().renderRichText(b.solution) + '</div></details></div>';
 
       case 'warning':
         return '<div class="math-block block-warning">' +
-          '<div class="math-block-head"><div class="math-block-title"><span class="math-block-kind">Vigilance Jury</span>' + M().renderMathInline(b.title || 'Piège classique à éviter') + '</div></div>' +
+          '<div class="math-block-head"><div class="math-block-title"><span class="math-block-kind">' + (isCollege ? 'Attention au piège' : 'Piège classique') + '</span>' + M().renderMathInline(title || 'Erreur fréquente à éviter') + '</div></div>' +
           '<div>' + M().renderRichText(b.content) + '</div></div>';
 
       case 'agrege':
-        return '<div class="math-block block-agrege">' +
-          '<div class="math-block-head"><div class="math-block-title"><span class="math-block-kind">Note de l’Agrégé</span>' + M().renderMathInline(b.title || 'Pour majorer · Vers le supérieur') + '</div></div>' +
-          '<div>' + M().renderRichText(b.content) + '</div></div>';
+        return '<details class="math-details block-agrege" data-proof-box>' +
+          '<summary><span style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;"><span class="math-block-kind">' + (isCollege ? 'Pour aller plus loin' : 'Approfondir · CPGE') + '</span><span>' + M().renderMathInline(title || 'Pour viser 20/20') + '</span></span></summary>' +
+          '<div class="math-details-body">' + M().renderRichText(b.content) + '</div></details>';
 
       case 'code':
         return '<div class="code-block-wrap">' +
@@ -423,6 +463,7 @@
     var d = data();
     var levels = d.levels || [];
     var currentLvl = levelById(state.level) || levels[0];
+    var isCollege = currentLvl && currentLvl.group === 'college';
     var lvlCourses = coursesByLevel(currentLvl.id);
     var chIndex = lvlCourses.findIndex(function (c) { return c.id === state.chapterId; });
     if (chIndex < 0) chIndex = 0;
@@ -475,16 +516,17 @@
       '      <button class="btn btn-sm btn-outline" id="expand-all-proofs-btn">Déplier tout</button>' +
       '      <button class="btn btn-sm btn-outline" id="print-page-btn">Imprimer</button>' +
       (linkedExCount > 0 ? '<button class="btn btn-sm btn-accent" data-nav="#/exercices?tab=bank&level=' + ch.level + '&chapter=' + ch.id + '">Exercices (' + linkedExCount + ') →</button>' : '') +
+      '      <button class="btn btn-sm btn-outline" data-nav="#/revision-' + (isCollege ? 'brevet' : 'bac') + '">' + (isCollege ? '🎮 Jeu Brevet' : '🏆 Jeu Bac') + '</button>' +
       '    </div>' +
       '  </div>' +
       '</div>' +
 
       '<div class="objectives-box"><div class="objectives-grid">' +
-      '  <div><h4>Objectifs de maîtrise</h4><ul>' + (ch.objectives || []).map(function (o) { return '<li>' + M().renderRichText(o).replace(/^<p>|<\/p>$/g, '') + '</li>'; }).join('') + '</ul></div>' +
-      '  <div><h4>Prérequis mobilisés</h4><ul>' + (ch.prerequisites || []).map(function (p) { return '<li>' + M().renderRichText(p).replace(/^<p>|<\/p>$/g, '') + '</li>'; }).join('') + '</ul></div>' +
+      '  <div><h4>' + (isCollege ? 'Ce que tu vas savoir faire' : 'Objectifs du chapitre') + '</h4><ul>' + (ch.objectives || []).map(function (o) { return '<li>' + M().renderRichText(o).replace(/^<p>|<\/p>$/g, '') + '</li>'; }).join('') + '</ul></div>' +
+      '  <div><h4>' + (isCollege ? 'Ce qu’il faut déjà connaître' : 'Prérequis utiles') + '</h4><ul>' + (ch.prerequisites || []).map(function (p) { return '<li>' + M().renderRichText(p).replace(/^<p>|<\/p>$/g, '') + '</li>'; }).join('') + '</ul></div>' +
       '</div></div>' +
 
-      (ch.agregIntro ? '<div class="agreg-intro"><div class="agreg-intro-label">Introduction du Professeur Agrégé</div>' + M().renderRichText(ch.agregIntro) + '</div>' : '') +
+      (ch.agregIntro ? '<div class="agreg-intro"><div class="agreg-intro-label">' + (isCollege ? 'L’essentiel en 30 secondes' : 'L’idée clé du chapitre') + '</div>' + M().renderRichText(ch.agregIntro) + '</div>' : '') +
 
       '<div class="course-toc-inline">' +
       (ch.sections || []).map(function (sec) {
@@ -495,11 +537,11 @@
       (ch.sections || []).map(function (sec) {
         return '<section class="course-section" id="' + M().escapeHtml(sec.id) + '">' +
           '<h2 class="course-section-title">' + M().renderMathInline(sec.title) + '</h2>' +
-          (sec.blocks || []).map(renderCourseBlock).join('') +
+          (sec.blocks || []).map(function (blk) { return renderCourseBlock(blk, isCollege); }).join('') +
           '</section>';
       }).join('') +
 
-      (ch.summary && ch.summary.length ? '<div class="summary-card"><h3>L’essentiel à retenir pour le jour J</h3><ul>' +
+      (ch.summary && ch.summary.length ? '<div class="summary-card"><h3>' + (isCollege ? 'À retenir par cœur' : 'L’essentiel à retenir pour le jour J') + '</h3><ul>' +
         ch.summary.map(function (s) { return '<li>' + M().renderRichText(s).replace(/^<p>|<\/p>$/g, '') + '</li>'; }).join('') +
         '</ul></div>' : '') +
 
@@ -931,6 +973,8 @@
     var mainHtml = '';
     if (state.view === 'cours') mainHtml = renderCours();
     else if (state.view === 'exercices') mainHtml = renderExercices();
+    else if (state.view === 'revision-brevet') mainHtml = window.THEOREME.game ? window.THEOREME.game.render('brevet') : '<main class="page-shell"><p>Chargement du jeu…</p></main>';
+    else if (state.view === 'revision-bac') mainHtml = window.THEOREME.game ? window.THEOREME.game.render('bac') : '<main class="page-shell"><p>Chargement du jeu…</p></main>';
     else if (state.view === 'brevet') mainHtml = renderAnnaleView('brevet');
     else if (state.view === 'bac') mainHtml = renderAnnaleView('bac');
     else if (state.view === 'methodes') mainHtml = renderMethodes();
@@ -941,8 +985,15 @@
   }
 
   function bindEvents() {
+    if (state.view === 'revision-brevet' && window.THEOREME.game) {
+      window.THEOREME.game.bind('brevet');
+    } else if (state.view === 'revision-bac' && window.THEOREME.game) {
+      window.THEOREME.game.bind('bac');
+    }
+
     // Navigation buttons
     document.querySelectorAll('[data-nav]').forEach(function (el) {
+      if (el.closest('#game-root-slot')) return;
       el.addEventListener('click', function () {
         navigate(el.getAttribute('data-nav'));
       });

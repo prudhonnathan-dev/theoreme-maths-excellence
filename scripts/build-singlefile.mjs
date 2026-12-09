@@ -48,11 +48,14 @@ const jsOrder = [
   'src/data/annales/bac-3-4.js',
   'src/data/annales/bac-5-6.js',
   'src/data/methodes.js',
+  'src/data/jeux/revision-brevet.js',
+  'src/data/jeux/revision-bac.js',
   'src/engine/math.js',
   'src/engine/storage.js',
   'src/engine/search.js',
   'src/engine/generator.js',
   'src/engine/labs.js',
+  'src/engine/game.js',
   'src/engine/ui.js'
 ];
 

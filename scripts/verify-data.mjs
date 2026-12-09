@@ -32,7 +32,10 @@ const dataFiles = [
   'src/data/annales/bac-3-4.js',
   'src/data/annales/bac-5-6.js',
   'src/data/methodes.js',
-  'src/engine/generator.js'
+  'src/data/jeux/revision-brevet.js',
+  'src/data/jeux/revision-bac.js',
+  'src/engine/generator.js',
+  'src/engine/game.js'
 ];
 
 const sandbox = { window: {}, console };
@@ -164,9 +167,53 @@ if (gen) {
   }
 }
 
+// Structural & KaTeX audit for Revision Brevet & Revision Bac games
+const gameQIds = new Set();
+let gameQuestionTotal = 0;
+for (const [examKey, gCfg] of Object.entries(data.games || {})) {
+  for (const lvl of gCfg.levels || []) {
+    for (const q of lvl.questions || []) {
+      gameQuestionTotal++;
+      if (gameQIds.has(q.id)) errors.push(`DUPLICATE GAME QUESTION ID: ${q.id}`);
+      gameQIds.add(q.id);
+      if (q.chapterId && !courseIds.has(q.chapterId)) {
+        warnings.push(`GAME ${examKey}/${q.id} references unknown chapterId: ${q.chapterId}`);
+      }
+      if (q.type === 'mcq') {
+        if (!Array.isArray(q.choices) || q.choices.length < 2 || typeof q.answerIndex !== 'number' || !q.choices[q.answerIndex]) {
+          errors.push(`GAME ${examKey}/${q.id}: invalid MCQ choices or answerIndex`);
+        }
+      } else if (q.type === 'tf') {
+        if (typeof q.answerBool !== 'boolean') {
+          errors.push(`GAME ${examKey}/${q.id}: invalid TF answerBool`);
+        }
+      } else if (q.type === 'input') {
+        if (!Array.isArray(q.accept) || q.accept.length === 0) {
+          errors.push(`GAME ${examKey}/${q.id}: missing accept list`);
+        }
+      } else {
+        errors.push(`GAME ${examKey}/${q.id}: unknown question type ${q.type}`);
+      }
+    }
+  }
+}
+const gameEngine = sandbox.window.THEOREME?.game;
+if (gameEngine && typeof gameEngine.generateSurvivalQuestion === 'function') {
+  for (const examKey of ['brevet', 'bac']) {
+    for (let i = 0; i < 15; i++) {
+      const dq = gameEngine.generateSurvivalQuestion(examKey);
+      walk(dq, `GAME_SURVIVAL.${examKey}#${i}`);
+      if (dq.chapterId && !courseIds.has(dq.chapterId)) {
+        warnings.push(`GAME_SURVIVAL.${examKey}#${i} unknown chapterId: ${dq.chapterId}`);
+      }
+    }
+  }
+}
+
 console.log('=== THÉORÈME DATA & KATEX AUDIT ===');
 console.log(`Courses: ${(data.courses || []).length}`, byLevel);
 console.log(`Exercises: ${(data.exercises || []).length}`);
+console.log(`Revision Games: ${Object.keys(data.games || {}).length} (${gameQuestionTotal} questions)`);
 console.log(`Brevet Annales: ${(data.brevet || []).length}`);
 console.log(`Bac Annales: ${(data.bac || []).length}`);
 console.log(`Method Sheets: ${(data.methods?.methodSheets || []).length}`);

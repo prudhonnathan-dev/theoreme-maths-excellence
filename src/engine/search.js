@@ -115,6 +115,30 @@
       });
     });
 
+    // Revision Games (Brevet & Bac)
+    Object.keys(data.games || {}).forEach(function (examKey) {
+      var g = data.games[examKey];
+      if (!g) return;
+      items.push({
+        type: 'Jeu de révision',
+        title: g.title,
+        sub: g.examLabel + ' · 10 niveaux + Boss + Mode Survie',
+        route: '#/revision-' + examKey,
+        haystack: normalize(g.title + ' ' + g.subtitle + ' jeu revision ' + examKey + ' vies boss niveaux'),
+        boost: 5
+      });
+      (g.levels || []).forEach(function (lvl) {
+        items.push({
+          type: 'Jeu · Niveau ' + lvl.number,
+          title: lvl.title,
+          sub: g.title + ' · ' + lvl.theme,
+          route: '#/revision-' + examKey,
+          haystack: normalize(lvl.title + ' ' + lvl.theme + ' ' + lvl.description + ' jeu revision ' + examKey),
+          boost: 2
+        });
+      });
+    });
+
     cachedIndex = items;
     return items;
   }
