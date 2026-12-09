@@ -1,0 +1,14 @@
+{
+  "name": "theoreme-maths-excellence",
+  "version": "1.0.0",
+  "description": "Théorème — Encyclopédie complète de mathématiques (6e → Terminale Maths Expertes) par un Professeur Agrégé : cours, exercices gradués, générateur infini et annales intégrales du Brevet et du Bac entièrement rédigées et décomposées.",
+  "scripts": {
+    "start": "node scripts/server.mjs",
+    "verify": "node scripts/verify-data.mjs",
+    "build": "node scripts/build-singlefile.mjs"
+  },
+  "dependencies": {
+    "katex": "^0.16.25"
+  },
+  "license": "MIT"
+}

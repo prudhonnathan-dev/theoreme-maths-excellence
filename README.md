@@ -1,0 +1,94 @@
+# Théorème — Mathématiques d’Excellence (6e → Terminale Maths Expertes)
+
+> **Cours complets, exercices gradués, générateur infini et annales intégrales du Brevet (DNB) et du Baccalauréat entièrement rédigées et décomposées — rédigés dans l’esprit d’un Professeur Agrégé de Mathématiques.**
+
+Site statique **100 % autonome sur fond blanc**, sobre, rapide, sans aucune dépendance CDN externe (KaTeX + polices mathématiques Computer Modern embarqués localement), optimisé pour la lecture longue, l’écran mobile et l’impression PDF (`@media print`).
+
+---
+
+## Contenu pédagogique complet
+
+- **71 chapitres de cours intégraux** couvrant l’ensemble des **9 niveaux officiels** :
+  - **Collège** : `6e` (5 chapitres), `5e` (6 chapitres), `4e` (6 chapitres), `3e` (8 chapitres)
+  - **Lycée** : `Seconde` (10 chapitres), `1re Spécialité` (10 chapitres), `Terminale Spécialité` (13 chapitres), `Terminale Maths Complémentaires` (4 chapitres), `Terminale Maths Expertes` (9 chapitres)
+  - Chaque chapitre inclut : introduction du Professeur Agrégé, objectifs et prérequis, définitions, théorèmes, propriétés, **démonstrations exigibles**, tableaux de signes et de variations, figures géométriques SVG, scripts Python/Scratch, exemples résolus, vigilances jury et prolongements vers le supérieur (CPGE MPSI/MP2I).
+- **126 exercices gradués** (★ Socle · ★★ Classique Examen · ★★★ Approfondissement · ★★★★ Défi Majorant / Prépa) couvrant **100 % des 71 chapitres**, chacun doté de 2 coups de pouce progressifs, d’un corrigé intégral modèle et d’une note de l’Agrégé.
+- **Atelier d’entraînement infini** : **18 générateurs procéduraux paramétrés** (des priorités opératoires et fractions jusqu’aux IPP, plans 3D, complexes, identités de Bézout, congruences/Fermat et inversion de matrices $2\times 2$), produisant des exercices inédits avec rédaction complète étape par étape.
+- **5 Annales complètes du Brevet (DNB — 5 × 100/100 pts, 124 questions décomposées)** :
+  1. Métropole (Session Juin)
+  2. Centres Étrangers & Amérique du Nord
+  3. Polynésie & Asie
+  4. Antilles-Guyane & Nouvelle-Calédonie
+  5. Sujet « Défi Mention Très Bien » (Synthèse de l’Agrégé)
+- **6 Annales complètes du Baccalauréat (6 × 20/20 pts, 133 questions décomposées)** :
+  1. Bac Spécialité — Métropole Jour 1
+  2. Bac Spécialité — Métropole Jour 2
+  3. Bac Spécialité — Amérique du Nord & Centres Étrangers
+  4. Bac Spécialité — Asie & Polynésie
+  5. Bac Mathématiques Expertes — Sujet Complet « Excellence »
+  6. Sujet « Majorant & Passerelle CPGE MPSI » (Spécialité + Expertes)
+- **Décomposition chirurgicale de chaque question d’annale** :
+  1. *Décodage de l’énoncé* (mots-clés et déclencheurs)
+  2. *Coup de pouce méthodologique*
+  3. *Rédaction modèle intégrale (100/100 ou 20/20)* + *Garde-fou & vérification rapide*
+  4. *Vigilance jury & pièges qui coûtent des points*
+  - Avec **Mode Examen Chronométré** (2h00 Brevet / 4h00 Bac) et **auto-notation question par question** sauvegardée localement.
+- **10 Fiches Méthodes du Majorant & 8 Formulaires complets** (logique, récurrence, absurde/contraposée, étude de fonction, IPP/ALPES, espace 3D, Bézout/Gauss, rédaction Brevet, Python & Scratch).
+- **4 Laboratoires interactifs** :
+  1. Traceur de fonctions, tangente dynamique & aire intégrale (Simpson)
+  2. Cercle trigonométrique & nombres complexes $e^{i\theta}$ / formule de Moivre
+  3. Simulateur de loi binomiale $\mathcal{B}(n, p)$
+  4. Laboratoire Maths Expertes : Euclide étendu / Bézout, décomposition en facteurs premiers, matrices $2\times 2$ & puissances $A^n$
+- **29 382 formules LaTeX** auditées automatiquement en mode strict avec KaTeX (**0 erreur, 0 avertissement**).
+
+---
+
+## Utilisation & Déploiement
+
+### 1. Ouverture directe (zéro installation)
+- Ouvrez directement [`index.html`](index.html) dans votre navigateur, **ou** téléchargez le fichier unique 100 % autonome hors-ligne [`dist/theoreme-maths-excellence.html`](dist/theoreme-maths-excellence.html).
+
+### 2. Serveur local
+```bash
+npm start
+# → http://localhost:4173
+```
+
+### 3. Déploiement instantané sur GitHub Pages
+Le dépôt est prêt pour **GitHub Pages** sans aucune étape de build : dans les paramètres du dépôt GitHub (*Settings → Pages*), sélectionnez la branche `main` et le dossier `/ (root)`.
+
+### 4. Audit qualité & reconstruction du bundle autonome
+```bash
+npm install        # uniquement nécessaire pour exécuter l'audit KaTeX en CLI
+npm run verify     # vérifie le schéma et les 29 382 formules LaTeX avec KaTeX strict
+npm run build      # reconstruit dist/theoreme-maths-excellence.html
+```
+
+---
+
+## Architecture du dépôt
+
+```text
+├── index.html                           # Point d'entrée principal (GitHub Pages ready)
+├── dist/theoreme-maths-excellence.html  # Version autonome 1 fichier (hors-ligne)
+├── vendor/katex/                        # KaTeX + polices woff2 locales (zéro CDN)
+├── src/
+│   ├── styles/design-system.css         # Charte éditoriale académique sur fond blanc + @media print
+│   ├── engine/
+│   │   ├── math.js                      # Rendu KaTeX, Markdown, Python/Scratch & tableaux de variations
+│   │   ├── storage.js                   # Progression, favoris et auto-notation (localStorage)
+│   │   ├── search.js                    # Recherche globale instantanée (Ctrl+K)
+│   │   ├── generator.js                 # 18 générateurs procéduraux d'exercices corrigés
+│   │   ├── labs.js                      # 4 laboratoires interactifs Canvas/SVG
+│   │   └── ui.js                        # Interface SPA et routeur
+│   └── data/
+│       ├── meta.js                      # Référentiel des 9 niveaux
+│       ├── methodes.js                  # 10 fiches méthodes & 8 formulaires
+│       ├── cours/                       # 7 modules (71 chapitres, 6e → Tle Maths Expertes)
+│       ├── exercices/                   # 4 modules (126 exercices gradués)
+│       └── annales/                     # 5 modules (5 Brevet + 6 Bac décomposés)
+└── scripts/
+    ├── verify-data.mjs                  # Audit automatisé schéma + KaTeX strict
+    ├── build-singlefile.mjs             # Compilateur mono-fichier hors-ligne
+    └── server.mjs                       # Serveur HTTP statique léger
+```
