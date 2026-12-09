@@ -12,7 +12,7 @@ Site statique **100 % autonome sur fond blanc**, sobre, rapide, sans aucune dép
   - **Collège** : `6e` (5 chapitres), `5e` (6 chapitres), `4e` (6 chapitres), `3e` (8 chapitres)
   - **Lycée** : `Seconde` (10 chapitres), `1re Spécialité` (10 chapitres), `Terminale Spécialité` (13 chapitres), `Terminale Maths Complémentaires` (4 chapitres), `Terminale Maths Expertes` (9 chapitres)
   - Chaque chapitre inclut : introduction du Professeur Agrégé, objectifs et prérequis, définitions, théorèmes, propriétés, **démonstrations exigibles**, tableaux de signes et de variations, figures géométriques SVG, scripts Python/Scratch, exemples résolus, vigilances jury et prolongements vers le supérieur (CPGE MPSI/MP2I).
-- **126 exercices gradués** (★ Socle · ★★ Classique Examen · ★★★ Approfondissement · ★★★★ Défi Majorant / Prépa) couvrant **100 % des 71 chapitres**, chacun doté de 2 coups de pouce progressifs, d’un corrigé intégral modèle et d’une note de l’Agrégé.
+- **404 exercices gradués** (★ Socle : 70 · ★★ Classique Examen : 138 · ★★★ Approfondissement : 113 · ★★★★ Défi Majorant / Prépa : 83) couvrant **100 % des 71 chapitres** (de 3 à 9 exercices progressifs par chapitre : `6e` 26, `5e` 32, `4e` 32, `3e` 48, `2de` 48, `1re` 52, `Tle Spé` 69, `Tle Comp` 16, `Tle Expertes` 81), chacun doté de 2 coups de pouce progressifs, d’un corrigé intégral modèle et d’une note de l’Agrégé.
 - **Atelier d’entraînement infini** : **18 générateurs procéduraux paramétrés** (des priorités opératoires et fractions jusqu’aux IPP, plans 3D, complexes, identités de Bézout, congruences/Fermat et inversion de matrices $2\times 2$), produisant des exercices inédits avec rédaction complète étape par étape.
 - **5 Annales complètes du Brevet (DNB — 5 × 100/100 pts, 124 questions décomposées)** :
   1. Métropole (Session Juin)
@@ -39,7 +39,7 @@ Site statique **100 % autonome sur fond blanc**, sobre, rapide, sans aucune dép
   2. Cercle trigonométrique & nombres complexes $e^{i\theta}$ / formule de Moivre
   3. Simulateur de loi binomiale $\mathcal{B}(n, p)$
   4. Laboratoire Maths Expertes : Euclide étendu / Bézout, décomposition en facteurs premiers, matrices $2\times 2$ & puissances $A^n$
-- **29 382 formules LaTeX** auditées automatiquement en mode strict avec KaTeX (**0 erreur, 0 avertissement**).
+- **52 749 formules LaTeX** auditées automatiquement en mode strict avec KaTeX (**0 erreur, 0 avertissement**).
 
 ---
 
@@ -60,7 +60,7 @@ Le dépôt est prêt pour **GitHub Pages** sans aucune étape de build : dans le
 ### 4. Audit qualité & reconstruction du bundle autonome
 ```bash
 npm install        # uniquement nécessaire pour exécuter l'audit KaTeX en CLI
-npm run verify     # vérifie le schéma et les 29 382 formules LaTeX avec KaTeX strict
+npm run verify     # vérifie le schéma et les 52 749 formules LaTeX avec KaTeX strict
 npm run build      # reconstruit dist/theoreme-maths-excellence.html
 ```
 
@@ -85,7 +85,7 @@ npm run build      # reconstruit dist/theoreme-maths-excellence.html
 │       ├── meta.js                      # Référentiel des 9 niveaux
 │       ├── methodes.js                  # 10 fiches méthodes & 8 formulaires
 │       ├── cours/                       # 7 modules (71 chapitres, 6e → Tle Maths Expertes)
-│       ├── exercices/                   # 4 modules (126 exercices gradués)
+│       ├── exercices/                   # 12 modules (404 exercices gradués)
 │       └── annales/                     # 5 modules (5 Brevet + 6 Bac décomposés)
 └── scripts/
     ├── verify-data.mjs                  # Audit automatisé schéma + KaTeX strict

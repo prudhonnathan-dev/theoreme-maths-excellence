@@ -11,6 +11,7 @@
     exFilterDiff: 'all',
     exFilterStatus: 'all',
     exFilterQuery: '',
+    exVisibleCount: 20,
     genSelectedId: 'derivee_tangente',
     genItems: [],
     brevetId: null,
@@ -114,7 +115,12 @@
       if (params.get('level')) state.exFilterLevel = params.get('level');
       if (params.get('chapter')) state.exFilterChapter = params.get('chapter');
       else if (params.get('level') && !params.get('chapter')) state.exFilterChapter = 'all';
-      if (params.get('ex')) state.exFilterQuery = '';
+      if (params.get('ex')) {
+        state.exFilterQuery = '';
+        state.exVisibleCount = 999;
+      } else {
+        state.exVisibleCount = 20;
+      }
     } else if (route === 'brevet') {
       state.view = 'brevet';
       var bList = data().brevet || [];
@@ -550,11 +556,25 @@
 
     // Bank mode
     var levels = d.levels || [];
+    var allExercises = d.exercises || [];
+    var countByLvl = {};
+    var countByCh = {};
+    allExercises.forEach(function (ex) {
+      countByLvl[ex.level] = (countByLvl[ex.level] || 0) + 1;
+      countByCh[ex.chapterId] = (countByCh[ex.chapterId] || 0) + 1;
+    });
+
     var availChapters = (d.courses || []).filter(function (c) {
       return state.exFilterLevel === 'all' || c.level === state.exFilterLevel;
     });
     var qNorm = state.exFilterQuery.toLowerCase().trim();
-    var filtered = (d.exercises || []).filter(function (ex) {
+    var diffMap = d.difficultyLabels || {};
+    var chapterMap = {};
+    (d.courses || []).forEach(function (c) { chapterMap[c.id] = c; });
+    var levelRank = {};
+    levels.forEach(function (l, idx) { levelRank[l.id] = idx; });
+
+    var filtered = allExercises.filter(function (ex) {
       if (state.exFilterLevel !== 'all' && ex.level !== state.exFilterLevel) return false;
       if (state.exFilterChapter !== 'all' && ex.chapterId !== state.exFilterChapter) return false;
       if (state.exFilterDiff !== 'all' && String(ex.difficulty) !== state.exFilterDiff) return false;
@@ -567,23 +587,35 @@
         if (hay.indexOf(qNorm) === -1) return false;
       }
       return true;
+    }).sort(function (a, b) {
+      var la = levelRank[a.level] !== undefined ? levelRank[a.level] : 99;
+      var lb = levelRank[b.level] !== undefined ? levelRank[b.level] : 99;
+      if (la !== lb) return la - lb;
+      var ca = chapterMap[a.chapterId] ? chapterMap[a.chapterId].number : 999;
+      var cb = chapterMap[b.chapterId] ? chapterMap[b.chapterId].number : 999;
+      if (ca !== cb) return ca - cb;
+      return (a.difficulty || 0) - (b.difficulty || 0);
     });
 
-    var diffMap = d.difficultyLabels || {};
-    var chapterMap = {};
-    (d.courses || []).forEach(function (c) { chapterMap[c.id] = c; });
+    var exLevelStrip = '<div class="level-strip">' +
+      '<button class="level-pill ' + (state.exFilterLevel === 'all' ? 'active' : '') + '" data-ex-lvl="all">Tous (' + allExercises.length + ')</button>' +
+      levels.map(function (l, i) {
+        var sep = (i > 0 && levels[i - 1].group !== l.group) ? '<span class="level-sep"></span>' : '';
+        return sep + '<button class="level-pill ' + (state.exFilterLevel === l.id ? 'active' : '') + '" data-ex-lvl="' + l.id + '">' + M().escapeHtml(l.short) + ' (' + (countByLvl[l.id] || 0) + ')</button>';
+      }).join('') +
+      '</div>';
 
     var filtersHtml = '<div class="filter-bar">' +
       '<select id="ex-f-level" class="filter-select">' +
-      '  <option value="all">Tous les niveaux (6e → Expertes)</option>' +
+      '  <option value="all">Tous les niveaux (' + allExercises.length + ' exos)</option>' +
       levels.map(function (l) {
-        return '<option value="' + l.id + '" ' + (state.exFilterLevel === l.id ? 'selected' : '') + '>' + M().escapeHtml(l.name) + '</option>';
+        return '<option value="' + l.id + '" ' + (state.exFilterLevel === l.id ? 'selected' : '') + '>' + M().escapeHtml(l.name) + ' (' + (countByLvl[l.id] || 0) + ')</option>';
       }).join('') +
       '</select>' +
-      '<select id="ex-f-chapter" class="filter-select" style="max-width:250px;">' +
+      '<select id="ex-f-chapter" class="filter-select" style="max-width:270px;">' +
       '  <option value="all">Tous les chapitres</option>' +
       availChapters.map(function (c) {
-        return '<option value="' + c.id + '" ' + (state.exFilterChapter === c.id ? 'selected' : '') + '>[' + c.level + '] Ch.' + c.number + ' ' + M().escapeHtml(c.title.slice(0, 34)) + '</option>';
+        return '<option value="' + c.id + '" ' + (state.exFilterChapter === c.id ? 'selected' : '') + '>[' + c.level + '] Ch.' + c.number + ' ' + M().escapeHtml(c.title.slice(0, 30)) + ' (' + (countByCh[c.id] || 0) + ')</option>';
       }).join('') +
       '</select>' +
       '<select id="ex-f-diff" class="filter-select">' +
@@ -602,7 +634,10 @@
       '<input id="ex-f-query" class="filter-input" type="search" placeholder="Filtrer par mot-clé (ex: IPP, Bézout, Thalès…)" value="' + M().escapeHtml(state.exFilterQuery) + '" />' +
       '</div>';
 
-    var listHtml = filtered.length ? filtered.map(function (ex) {
+    var visibleList = filtered.slice(0, state.exVisibleCount);
+    var remaining = filtered.length - visibleList.length;
+
+    var listHtml = visibleList.length ? visibleList.map(function (ex) {
       var dl = diffMap[ex.difficulty] || { label: 'Classique', stars: '★★', cls: 'diff-2' };
       var st = S().getExerciseStatus(ex.id);
       var ch = chapterMap[ex.chapterId];
@@ -614,6 +649,7 @@
         '    <div class="badge-row">' +
         '      <span class="diff-badge ' + dl.cls + '">' + dl.stars + ' ' + dl.label + '</span>' +
         '      <span class="tag-chip">' + M().escapeHtml(lvl ? lvl.short : ex.level) + '</span>' +
+        (ch ? '<span class="tag-chip">Ch. ' + ch.number + '</span>' : '') +
         (ex.duration ? '<span class="tag-chip">⏱ ' + M().escapeHtml(ex.duration) + '</span>' : '') +
         (ex.tags || []).map(function (t) { return '<span class="tag-chip">' + M().escapeHtml(t) + '</span>'; }).join('') +
         '    </div>' +
@@ -635,9 +671,16 @@
         '</div>';
     }).join('') : '<div class="lab-card" style="text-align:center;color:var(--ink-muted);">Aucun exercice ne correspond à ces filtres. Essayez d’élargir votre sélection ou passez à l’Atelier Infini !</div>';
 
+    var pagerHtml = remaining > 0 ? (
+      '<div style="display:flex;justify-content:center;gap:0.75rem;margin-top:1.5rem;flex-wrap:wrap;">' +
+      '  <button class="btn btn-primary" id="ex-load-more-btn">Afficher ' + Math.min(20, remaining) + ' exercices supplémentaires (' + remaining + ' restants)</button>' +
+      '  <button class="btn btn-outline" id="ex-load-all-btn">Tout afficher (' + filtered.length + ')</button>' +
+      '</div>'
+    ) : '';
+
     return '<main class="page-shell narrow">' +
-      '<div class="section-header"><div><h1>Exercices gradués & Entraînement</h1><p class="section-sub">Du socle fondamental aux défis Majorant / passerelle CPGE — ' + filtered.length + ' exercice(s) affiché(s).</p></div></div>' +
-      subtabs + filtersHtml + '<div class="exercise-list">' + listHtml + '</div></main>';
+      '<div class="section-header"><div><h1>Exercices gradués & Entraînement</h1><p class="section-sub">Du socle fondamental aux défis Majorant / passerelle CPGE — ' + visibleList.length + ' affiché(s) sur ' + filtered.length + ' exercice(s) correspondant(s).</p></div></div>' +
+      subtabs + exLevelStrip + filtersHtml + '<div class="exercise-list">' + listHtml + '</div>' + pagerHtml + '</main>';
   }
 
   function renderAnnaleView(kind) {
@@ -991,16 +1034,39 @@
         renderApp();
       });
     });
+    document.querySelectorAll('[data-ex-lvl]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.exFilterLevel = b.getAttribute('data-ex-lvl');
+        state.exFilterChapter = 'all';
+        state.exVisibleCount = 20;
+        renderApp();
+      });
+    });
     var exLvl = document.getElementById('ex-f-level');
-    if (exLvl) exLvl.addEventListener('change', function () { state.exFilterLevel = exLvl.value; state.exFilterChapter = 'all'; renderApp(); });
+    if (exLvl) exLvl.addEventListener('change', function () { state.exFilterLevel = exLvl.value; state.exFilterChapter = 'all'; state.exVisibleCount = 20; renderApp(); });
     var exCh = document.getElementById('ex-f-chapter');
-    if (exCh) exCh.addEventListener('change', function () { state.exFilterChapter = exCh.value; renderApp(); });
+    if (exCh) exCh.addEventListener('change', function () { state.exFilterChapter = exCh.value; state.exVisibleCount = 20; renderApp(); });
     var exDiff = document.getElementById('ex-f-diff');
-    if (exDiff) exDiff.addEventListener('change', function () { state.exFilterDiff = exDiff.value; renderApp(); });
+    if (exDiff) exDiff.addEventListener('change', function () { state.exFilterDiff = exDiff.value; state.exVisibleCount = 20; renderApp(); });
     var exStat = document.getElementById('ex-f-status');
-    if (exStat) exStat.addEventListener('change', function () { state.exFilterStatus = exStat.value; renderApp(); });
+    if (exStat) exStat.addEventListener('change', function () { state.exFilterStatus = exStat.value; state.exVisibleCount = 20; renderApp(); });
     var exQ = document.getElementById('ex-f-query');
-    if (exQ) exQ.addEventListener('input', function () { state.exFilterQuery = exQ.value; renderApp(); });
+    if (exQ) exQ.addEventListener('input', function () { state.exFilterQuery = exQ.value; state.exVisibleCount = 20; renderApp(); });
+
+    var loadMoreBtn = document.getElementById('ex-load-more-btn');
+    if (loadMoreBtn) {
+      loadMoreBtn.addEventListener('click', function () {
+        state.exVisibleCount += 20;
+        renderApp();
+      });
+    }
+    var loadAllBtn = document.getElementById('ex-load-all-btn');
+    if (loadAllBtn) {
+      loadAllBtn.addEventListener('click', function () {
+        state.exVisibleCount = 9999;
+        renderApp();
+      });
+    }
 
     document.querySelectorAll('[data-ex-status]').forEach(function (b) {
       b.addEventListener('click', function () {

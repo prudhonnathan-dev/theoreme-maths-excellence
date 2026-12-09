@@ -108,12 +108,18 @@
         return '<ul>' + items + '</ul>';
       }
 
-      // Ordered list
+      // Ordered list (preserve original numbering across split blocks)
       if (lines.every(function (l) { return /^\s*\d+[.)]\s+/.test(l) || l.trim() === ''; })) {
-        var oitems = lines.filter(Boolean).map(function (l) {
-          return '<li>' + formatInline(l.replace(/^\s*\d+[.)]\s+/, '')) + '</li>';
+        var nonEmpty = lines.filter(Boolean);
+        var firstMatch = nonEmpty.length ? nonEmpty[0].match(/^\s*(\d+)[.)]\s+/) : null;
+        var startAttr = (firstMatch && Number(firstMatch[1]) !== 1) ? ' start="' + Number(firstMatch[1]) + '"' : '';
+        var oitems = nonEmpty.map(function (l) {
+          var m = l.match(/^\s*(\d+)[.)]\s+(.*)$/);
+          var valAttr = m ? ' value="' + Number(m[1]) + '"' : '';
+          var body = m ? m[2] : l.replace(/^\s*\d+[.)]\s+/, '');
+          return '<li' + valAttr + '>' + formatInline(body) + '</li>';
         }).join('');
-        return '<ol>' + oitems + '</ol>';
+        return '<ol' + startAttr + '>' + oitems + '</ol>';
       }
 
       // Mixed paragraph with inline list lines

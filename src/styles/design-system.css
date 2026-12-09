@@ -689,6 +689,14 @@ button {
   scrollbar-width: thin;
 }
 
+@media (min-width: 768px) {
+  .level-strip {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding-bottom: 0.75rem;
+  }
+}
+
 .level-pill {
   background: var(--bg-page);
   border: 1px solid var(--border-default);
@@ -1810,7 +1818,7 @@ button {
     padding: 0 0.85rem;
   }
   .brand-sub { display: none; }
-  .search-kbd { display: none; }
+  .search-trigger .search-kbd { display: none; }
   .primary-nav {
     display: none;
     position: absolute;
