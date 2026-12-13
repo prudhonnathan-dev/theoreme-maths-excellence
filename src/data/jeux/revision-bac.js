@@ -48,7 +48,7 @@
           {
             id: 'ga-1-3', type: 'input', tag: 'Arithmético-géométrique', chapterId: 'tle-2',
             prompt: 'La suite $(u_n)$ vérifie $u_{n+1} = 0{,}6\\,u_n + 8$ et $u_0 = 10$. Quelle est la limite $\\ell$ de $(u_n)$ lorsque $n \\to +\\infty$ ?',
-            placeholder: 'Ex : 20',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$\\ell = 20$',
             accept: ['20'],
             numericValue: 20,
@@ -74,7 +74,7 @@
           {
             id: 'ga-1-6', type: 'input', tag: 'Somme géométrique', chapterId: '1re-5',
             prompt: 'Calcule la somme exacte : $S = 1 + \\dfrac{1}{2} + \\dfrac{1}{4} + \\dfrac{1}{8} + \\dfrac{1}{16}$. (Fraction irréductible ou décimal)',
-            placeholder: 'Ex : 31/16',
+            placeholder: 'Fraction irréductible (a/b)',
             answerDisplay: '$\\dfrac{31}{16}$ (soit $1{,}9375$)',
             accept: ['31/16', '1.9375', '1,9375'],
             numericValue: 31 / 16,
@@ -123,7 +123,7 @@
           {
             id: 'ga-2-2', type: 'input', tag: 'Limite rationnelle', chapterId: 'tle-3',
             prompt: 'Quelle est la limite quand $x \\to +\\infty$ de $f(x) = \\dfrac{4x^2 - 7x + 1}{2x^2 + 5}$ ?',
-            placeholder: 'Ex : 2',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$2$',
             accept: ['2'],
             numericValue: 2,
@@ -235,7 +235,7 @@
           {
             id: 'ga-3-6', type: 'input', tag: 'Inflexion calcul', chapterId: 'tle-5',
             prompt: 'Soit $f(x) = x^3 - 6x^2 + 5x + 1$. Quelle est l’abscisse $x_0$ de l’unique point d’inflexion de $\\mathcal{C}_f$ ?',
-            placeholder: 'Ex : 2',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$x_0 = 2$',
             accept: ['2'],
             numericValue: 2,
@@ -283,7 +283,7 @@
           {
             id: 'ga-4-2', type: 'input', tag: 'Simplification ln', chapterId: 'tle-6',
             prompt: 'Quelle est la valeur exacte de $\\ln(\\mathrm{e}^5) - \\ln(1) + \\ln\\!\\left(\\dfrac{1}{\\mathrm{e}^2}\\right)$ ?',
-            placeholder: 'Ex : 3',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$3$',
             accept: ['3'],
             numericValue: 3,
@@ -317,7 +317,7 @@
           {
             id: 'ga-4-6', type: 'input', tag: 'Équation ln', chapterId: 'tle-6',
             prompt: 'Résous dans $]0\\,;\\,+\\infty[$ : $\\ln(2x - 3) = 0$. Quelle est la valeur exacte de $x$ ?',
-            placeholder: 'Ex : 2',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$x = 2$',
             accept: ['2'],
             numericValue: 2,
@@ -366,7 +366,7 @@
           {
             id: 'ga-5-2', type: 'input', tag: 'Intégrale directe', chapterId: 'tle-9',
             prompt: 'Calcule la valeur exacte de $I = \\displaystyle\\int_1^{\\mathrm{e}} \\frac{1}{x}\\,\\mathrm{d}x$.',
-            placeholder: 'Ex : 1',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$1$',
             accept: ['1'],
             numericValue: 1,
@@ -392,7 +392,7 @@
           {
             id: 'ga-5-5', type: 'input', tag: 'Valeur moyenne', chapterId: 'tle-9',
             prompt: 'Quelle est la valeur moyenne de $f(x) = 3x^2$ sur l’intervalle $[0\\,;\\, 2]$ ?',
-            placeholder: 'Ex : 4',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$4$',
             accept: ['4'],
             numericValue: 4,
@@ -417,7 +417,7 @@
           {
             id: 'ga-5-8', type: 'input', tag: 'IPP classique', chapterId: 'tle-9',
             prompt: 'En utilisant une IPP (ou la primitive $x\\ln x - x$), calcule $\\displaystyle\\int_1^{\\mathrm{e}} \\ln(x)\\,\\mathrm{d}x$.',
-            placeholder: 'Ex : 1',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$1$',
             accept: ['1'],
             numericValue: 1,
@@ -451,7 +451,7 @@
           {
             id: 'ga-6-2', type: 'input', tag: 'Solution particulière constante', chapterId: 'tle-8',
             prompt: 'Quelle est la solution constante $y_p$ de l’équation différentielle $y\' = -2y + 10$ ?',
-            placeholder: 'Ex : 5',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$y_p = 5$',
             accept: ['5'],
             numericValue: 5,
@@ -461,7 +461,7 @@
           {
             id: 'ga-6-3', type: 'input', tag: 'Condition initiale', chapterId: 'tle-8',
             prompt: 'Les solutions de $y\' = -0{,}5y + 10$ sont $y(t) = C\\mathrm{e}^{-0{,}5t} + 20$. Si $y(0) = 12$, combien vaut la constante $C$ ?',
-            placeholder: 'Ex : -8',
+            placeholder: 'Entier relatif',
             answerDisplay: '$C = -8$',
             accept: ['-8'],
             numericValue: -8,
@@ -494,7 +494,7 @@
           {
             id: 'ga-6-7', type: 'input', tag: 'Unicité Cauchy', chapterId: 'tle-8',
             prompt: 'Soit $f$ la solution de $y\' = 3y$ vérifiant $f(0) = 4$. Que vaut $f(\\ln 2)$ ?',
-            placeholder: 'Ex : 32',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$32$',
             accept: ['32'],
             numericValue: 32,
@@ -536,7 +536,7 @@
           {
             id: 'ga-7-2', type: 'input', tag: 'Distance point-plan', chapterId: 'tle-11',
             prompt: 'Calcule la distance du point $A(1\\,;\\,2\\,;\\,3)$ au plan $\\mathcal{P} : 2x + y - 2z + 7 = 0$.',
-            placeholder: 'Ex : 5/3',
+            placeholder: 'Fraction irréductible (a/b)',
             answerDisplay: '$\\dfrac{5}{3}$',
             accept: ['5/3'],
             numericValue: 5 / 3,
@@ -569,7 +569,7 @@
           {
             id: 'ga-7-6', type: 'input', tag: 'Orthogonalité 3D', chapterId: 'tle-11',
             prompt: 'Pour quelle valeur de $k$ les vecteurs $\\vec{u}(3\\,;\\,-2\\,;\\,k)$ et $\\vec{v}(2\\,;\\,5\\,;\\,1)$ sont-ils orthogonaux ?',
-            placeholder: 'Ex : 4',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$k = 4$',
             accept: ['4'],
             numericValue: 4,
@@ -610,7 +610,7 @@
           {
             id: 'ga-8-1', type: 'input', tag: 'Combinaisons', chapterId: 'tle-1',
             prompt: 'De combien de façons peut-on choisir simultanément $3$ délégués parmi $6$ élèves ? (Calcule $\\binom{6}{3}$.)',
-            placeholder: 'Ex : 20',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$\\binom{6}{3} = 20$',
             accept: ['20'],
             numericValue: 20,
@@ -643,7 +643,7 @@
           {
             id: 'ga-8-5', type: 'input', tag: 'Parties d’un ensemble', chapterId: 'tle-1',
             prompt: 'Combien de sous-ensembles (parties) possède un ensemble à $5$ éléments (en comptant l’ensemble vide et lui-même) ?',
-            placeholder: 'Ex : 32',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$2^5 = 32$',
             accept: ['32'],
             numericValue: 32,
@@ -669,7 +669,7 @@
           {
             id: 'ga-8-8', type: 'input', tag: 'Probabilité conditionnelle', chapterId: '1re-9',
             prompt: 'On donne $P(A) = 0{,}4$ et $P(A \\cap B) = 0{,}12$. Calcule $P_A(B)$ (en décimal ou fraction).',
-            placeholder: 'Ex : 0,3',
+            placeholder: 'Nombre décimal ou fraction',
             answerDisplay: '$0{,}3$',
             accept: ['0.3', '0,3', '3/10'],
             numericValue: 0.3,
@@ -703,7 +703,7 @@
           {
             id: 'ga-9-2', type: 'input', tag: 'Petit théorème de Fermat', chapterId: 'exp-6',
             prompt: 'Quel est le reste de la division euclidienne de $2^6$ par $7$ ? (Astuce : petit théorème de Fermat !)',
-            placeholder: 'Ex : 1',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$1$',
             accept: ['1'],
             numericValue: 1,
@@ -736,7 +736,7 @@
           {
             id: 'ga-9-6', type: 'input', tag: 'Congruence rapide', chapterId: 'exp-4',
             prompt: 'Quel est le reste de la division euclidienne de $10^{2026}$ par $9$ ?',
-            placeholder: 'Ex : 1',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$1$',
             accept: ['1'],
             numericValue: 1,
@@ -787,7 +787,7 @@
           {
             id: 'ga-10-2', type: 'input', tag: 'Boss · Intégrale & parité', chapterId: 'tle-9',
             prompt: 'Sans aucun calcul lourd, donne la valeur exacte de $J = \\displaystyle\\int_{-5}^{5} x^3\\mathrm{e}^{-x^2}\\,\\mathrm{d}x$.',
-            placeholder: 'Ex : 0',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$0$',
             accept: ['0'],
             numericValue: 0,
@@ -828,7 +828,7 @@
           {
             id: 'ga-10-7', type: 'input', tag: 'Boss · Espace 3D', chapterId: 'tle-11',
             prompt: 'Une sphère de centre $O(0\\,;\\,0\\,;\\,0)$ et de rayon $5$ est coupée par le plan d’équation $z = 3$. Quel est le **rayon** du cercle d’intersection ?',
-            placeholder: 'Ex : 4',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$4$',
             accept: ['4'],
             numericValue: 4,

@@ -240,6 +240,7 @@
     resetGameExam: function (exam) {
       if (!state.gameProgress) state.gameProgress = normalizeGame({});
       state.gameProgress[exam] = defaultExamGame();
+      state.gameProgress.freeMode = false;
       saveState(state);
     }
   };

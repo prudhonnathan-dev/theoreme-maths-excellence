@@ -20,6 +20,11 @@ const MIME = {
 
 const server = http.createServer((req, res) => {
   const urlPath = (req.url || '/').split('?')[0];
+  if (urlPath === '/favicon.ico') {
+    res.writeHead(204);
+    res.end();
+    return;
+  }
   let rel = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
   let full = path.resolve(root, rel);
   if (!full.startsWith(root)) {

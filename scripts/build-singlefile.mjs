@@ -75,6 +75,7 @@ const html = `<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Théorème — Mathématiques d’Excellence (6e → Terminale Maths Expertes)</title>
   <meta name="description" content="Encyclopédie complète de mathématiques par un Professeur Agrégé : cours 6e → Tle Maths Expertes, exercices gradués, générateur infini et annales intégrales du Brevet et du Bac entièrement rédigées et décomposées." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='40' font-weight='700' fill='%23ffffff'%3E%E2%88%80%3C/text%3E%3C/svg%3E" />
   <style>${katexCss}</style>
   <style>${designCss}</style>
 </head>

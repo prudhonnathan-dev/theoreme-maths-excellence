@@ -191,6 +191,15 @@ for (const [examKey, gCfg] of Object.entries(data.games || {})) {
         if (!Array.isArray(q.accept) || q.accept.length === 0) {
           errors.push(`GAME ${examKey}/${q.id}: missing accept list`);
         }
+        if (q.placeholder && Array.isArray(q.accept)) {
+          const phNorm = String(q.placeholder).toLowerCase();
+          for (const acc of q.accept) {
+            const tok = String(acc).toLowerCase().trim();
+            if (tok && new RegExp('(^|[^0-9a-z])' + tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^0-9a-z]|$)').test(phNorm)) {
+              errors.push(`GAME ${examKey}/${q.id}: placeholder "${q.placeholder}" spoils answer "${acc}"`);
+            }
+          }
+        }
       } else {
         errors.push(`GAME ${examKey}/${q.id}: unknown question type ${q.type}`);
       }
@@ -205,6 +214,15 @@ if (gameEngine && typeof gameEngine.generateSurvivalQuestion === 'function') {
       walk(dq, `GAME_SURVIVAL.${examKey}#${i}`);
       if (dq.chapterId && !courseIds.has(dq.chapterId)) {
         warnings.push(`GAME_SURVIVAL.${examKey}#${i} unknown chapterId: ${dq.chapterId}`);
+      }
+      if (dq.type === 'input' && dq.placeholder && Array.isArray(dq.accept)) {
+        const phNorm = String(dq.placeholder).toLowerCase();
+        for (const acc of dq.accept) {
+          const tok = String(acc).toLowerCase().trim();
+          if (tok && new RegExp('(^|[^0-9a-z])' + tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^0-9a-z]|$)').test(phNorm)) {
+            errors.push(`GAME_SURVIVAL.${examKey}#${i}: placeholder "${dq.placeholder}" spoils answer "${acc}"`);
+          }
+        }
       }
     }
   }

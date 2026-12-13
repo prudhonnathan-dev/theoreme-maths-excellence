@@ -248,7 +248,7 @@
         return {
           id: id, type: 'input', tag: 'Pythagore', chapterId: '4e-4',
           prompt: 'Dans un triangle $ABC$ rectangle en $A$, on a $AB = ' + ab + '\\text{ cm}$ et $AC = ' + ac + '\\text{ cm}$. Quelle est la longueur de l’hypoténuse $BC$ (en cm) ?',
-          placeholder: 'Ex : ' + bc,
+          placeholder: 'Longueur en cm (nombre entier)',
           answerDisplay: '$' + bc + '\\text{ cm}$',
           accept: [String(bc)],
           numericValue: bc,
@@ -264,7 +264,7 @@
         return {
           id: id, type: 'input', tag: 'Pourcentages', chapterId: '3e-4',
           prompt: 'Un article coûte $' + base + '\\text{ €}$. Il subit une ' + (isUp ? 'hausse' : 'réduction') + ' de $' + pct + '\\,\\%$. Quel est son nouveau prix (en €) ?',
-          placeholder: 'Ex : ' + res,
+          placeholder: 'Nouveau prix en €',
           answerDisplay: '$' + res + '\\text{ €}$',
           accept: [String(res)],
           numericValue: res,
@@ -281,7 +281,7 @@
         return {
           id: id, type: 'input', tag: 'Équation', chapterId: '3e-2',
           prompt: 'Résous l’équation : $' + coef + 'x' + bSign + ' = ' + rhs + '$. Quelle est la valeur de $x$ ?',
-          placeholder: 'Ex : ' + sol,
+          placeholder: 'Valeur de x (entier relatif)',
           answerDisplay: '$x = ' + sol + '$',
           accept: [String(sol)],
           numericValue: sol,
@@ -298,7 +298,7 @@
         return {
           id: id, type: 'input', tag: 'Fonction affine', chapterId: '3e-3',
           prompt: 'Soit $f(x) = ' + m + 'x' + pSign + '$. Quelle est l’image de $' + x0 + '$ par $f$ ?',
-          placeholder: 'Ex : ' + img,
+          placeholder: 'Ta réponse (entier relatif)',
           answerDisplay: '$f(' + x0 + ') = ' + img + '$',
           accept: [String(img)],
           numericValue: img,
@@ -314,7 +314,7 @@
       return {
         id: id, type: 'input', tag: 'Arithmétique', chapterId: '3e-1',
         prompt: 'Quel est le plus grand diviseur commun (PGCD) de $' + n1 + '$ et $' + n2 + '$ ?',
-        placeholder: 'Ex : ' + g,
+        placeholder: 'Entier positif',
         answerDisplay: '$' + g + '$',
         accept: [String(g)],
         numericValue: g,
@@ -333,7 +333,7 @@
       return {
         id: id, type: 'input', tag: 'Dérivation', chapterId: 'tle-5',
         prompt: 'Soit $f(x) = ' + a1 + 'x^{' + n1b + '}' + bStr + ' + 7$. Calcule le nombre dérivé $f\'(' + x1 + ')$.',
-        placeholder: 'Ex : ' + derivAt,
+        placeholder: 'Nombre entier relatif',
         answerDisplay: '$f\'(' + x1 + ') = ' + derivAt + '$',
         accept: [String(derivAt)],
         numericValue: derivAt,
@@ -348,7 +348,7 @@
       return {
         id: id, type: 'input', tag: 'Espace 3D', chapterId: 'tle-11',
         prompt: 'Dans un repère orthonormé, calcule le produit scalaire $\\vec{u} \\cdot \\vec{v}$ pour $\\vec{u}(' + ux + '\\,;\\,' + uy + '\\,;\\,' + uz + ')$ et $\\vec{v}(' + vx + '\\,;\\,' + vy + '\\,;\\,' + vz + ')$.',
-        placeholder: 'Ex : ' + dot,
+        placeholder: 'Nombre entier relatif',
         answerDisplay: '$' + dot + '$',
         accept: [String(dot)],
         numericValue: dot,
@@ -381,7 +381,7 @@
       return {
         id: id, type: 'input', tag: 'Complexes', chapterId: 'exp-1',
         prompt: 'Quel est le module $|z|$ du nombre complexe $z = ' + re + ' ' + sign + ' ' + im + '\\mathrm{i}$ ?',
-        placeholder: 'Ex : ' + mod,
+        placeholder: 'Entier positif',
         answerDisplay: '$|z| = ' + mod + '$',
         accept: [String(mod)],
         numericValue: mod,
@@ -397,7 +397,7 @@
     return {
       id: id, type: 'input', tag: 'Intégrale', chapterId: 'tle-9',
       prompt: 'Calcule la valeur exacte de l’intégrale $\\displaystyle \\int_0^{' + upper + '} ' + coefI + 'x' + (pwr > 1 ? '^' + pwr : '') + '\\,\\mathrm{d}x$.',
-      placeholder: 'Ex : ' + valI,
+      placeholder: 'Valeur exacte (entier)',
       answerDisplay: '$' + valI + '$',
       accept: [String(valI)],
       numericValue: valI,
@@ -442,13 +442,33 @@
     timerMax: 25,
     timerHandle: null,
     keyHandler: null,
-    containerEl: null
+    containerEl: null,
+    resetConfirming: false
   };
 
   function M() { return window.THEOREME.math; }
   function S() { return window.THEOREME.storage; }
   function getGameConfig(exam) {
     return (window.THEOREME_DATA && window.THEOREME_DATA.games && window.THEOREME_DATA.games[exam]) || null;
+  }
+
+  function scrollToGameTop() {
+    if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+      try {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      } catch (e) {
+        window.scrollTo(0, 0);
+      }
+    }
+  }
+
+  function truncateTitle(str, max) {
+    var s = String(str || '');
+    if (s.length <= max) return s;
+    var cut = s.slice(0, max);
+    var sp = cut.lastIndexOf(' ');
+    if (sp > max * 0.6) cut = cut.slice(0, sp);
+    return cut.replace(/[,\s—–:-]+$/, '') + '…';
   }
 
   function findChapter(chapterId) {
@@ -549,8 +569,10 @@
     gState.newBadges = [];
     gState.won = false;
     gState.starsEarned = 0;
+    gState.resetConfirming = false;
     loadCurrentQuestion();
     rerender();
+    scrollToGameTop();
   }
 
   function startSurvivalMode(exam) {
@@ -585,9 +607,11 @@
     gState.newBadges = [];
     gState.won = false;
     gState.starsEarned = 0;
+    gState.resetConfirming = false;
     gState.timerMax = cfg.survivalTimeSec || 25;
     loadCurrentQuestion();
     rerender();
+    scrollToGameTop();
   }
 
   function startMistakesMode(exam) {
@@ -621,8 +645,10 @@
     gState.newBadges = [];
     gState.won = false;
     gState.starsEarned = 0;
+    gState.resetConfirming = false;
     loadCurrentQuestion();
     rerender();
+    scrollToGameTop();
   }
 
   function loadCurrentQuestion() {
@@ -730,6 +756,7 @@
       gState.qIndex++;
       loadCurrentQuestion();
       rerender();
+      scrollToGameTop();
       return;
     }
     if (gState.qIndex + 1 >= gState.questions.length) {
@@ -739,6 +766,7 @@
     gState.qIndex++;
     loadCurrentQuestion();
     rerender();
+    scrollToGameTop();
   }
 
   function finishSession(won) {
@@ -747,8 +775,8 @@
     gState.won = won;
 
     if (gState.mode === 'campaign' && won) {
-      var lost = gState.maxLives - gState.lives;
-      var stars = lost === 0 ? 3 : (lost === 1 ? 2 : 1);
+      var mistakesMade = gState.sessionMistakes.length;
+      var stars = mistakesMade === 0 ? 3 : (mistakesMade === 1 ? 2 : 1);
       gState.starsEarned = stars;
       var bonusXp = stars * 30 + (gState.levelObj.isBoss ? 150 : 0);
       gState.xpSession += bonusXp;
@@ -762,7 +790,7 @@
       );
 
       if (gState.levelObj.number === 1 && S().awardBadge(gState.exam, 'first_win')) gState.newBadges.push('first_win');
-      if (stars === 3 && S().awardBadge(gState.exam, 'perfect')) gState.newBadges.push('perfect');
+      if (mistakesMade === 0 && S().awardBadge(gState.exam, 'perfect')) gState.newBadges.push('perfect');
       if (gState.lives === 1 && gState.maxLives >= 3 && S().awardBadge(gState.exam, 'clutch')) gState.newBadges.push('clutch');
       if (gState.levelObj.isBoss && S().awardBadge(gState.exam, 'boss_slayer')) gState.newBadges.push('boss_slayer');
 
@@ -793,6 +821,7 @@
       sfxGameOver();
     }
     rerender();
+    scrollToGameTop();
   }
 
   /* ========================================================================
@@ -868,13 +897,13 @@
         '  <div class="game-lvl-num-wrap">' +
         '    <span class="game-lvl-icon">' + lvl.icon + '</span>' +
         '    <div>' +
-        '      <div class="game-lvl-kicker">Niveau ' + lvl.number + ' · ' + M().escapeHtml(lvl.theme) + '</div>' +
-        '      <h3 class="game-lvl-title">' + M().escapeHtml(lvl.title) + '</h3>' +
+        '      <div class="game-lvl-kicker">Niveau ' + lvl.number + ' · ' + M().renderMathInline(lvl.theme) + '</div>' +
+        '      <h3 class="game-lvl-title">' + M().renderMathInline(lvl.title) + '</h3>' +
         '    </div>' +
         '  </div>' +
         '  <div>' + statusChip + '</div>' +
         '</div>' +
-        '<p class="game-lvl-desc">' + M().escapeHtml(lvl.description) + '</p>' +
+        '<p class="game-lvl-desc">' + M().renderMathInline(lvl.description) + '</p>' +
         '<div class="game-lvl-foot">' +
         '  <span class="game-lvl-qcount">' + (lvl.questions || []).length + ' questions · 3 jokers</span>' +
         (unlocked
@@ -895,13 +924,21 @@
     var otherExam = exam === 'brevet' ? 'bac' : 'brevet';
     var otherLabel = exam === 'brevet' ? 'Passer à Révision Bac →' : 'Passer à Révision Brevet →';
 
+    var resetControlsHtml = gState.resetConfirming
+      ? '<span class="game-reset-confirm" style="display:inline-flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">' +
+        '<span style="font-size:0.82rem;color:#b91c1c;font-weight:600;">Tout effacer pour ce parcours ?</span>' +
+        '<button class="btn btn-sm" id="game-reset-confirm" style="background:#dc2626;color:#fff;border-color:#dc2626;">Confirmer</button>' +
+        '<button class="btn btn-ghost btn-sm" id="game-reset-cancel">Annuler</button>' +
+        '</span>'
+      : '<button class="btn btn-ghost btn-sm" id="game-reset-btn" style="color:var(--ink-muted);">Réinitialiser ma progression</button>';
+
     return '<main class="page-shell">' +
       '<section class="game-hero ' + (exam === 'bac' ? 'theme-bac' : 'theme-brevet') + '">' +
       '  <div class="game-hero-top">' +
       '    <div>' +
       '      <div class="hero-kicker">' + M().escapeHtml(cfg.examLabel) + ' · Parcours ludique interactif</div>' +
-      '      <h1 class="game-hero-title">' + M().escapeHtml(cfg.title) + '</h1>' +
-      '      <p class="game-hero-sub">' + M().escapeHtml(cfg.subtitle) + '</p>' +
+      '      <h1 class="game-hero-title">' + M().renderMathInline(cfg.title) + '</h1>' +
+      '      <p class="game-hero-sub">' + M().renderMathInline(cfg.subtitle) + '</p>' +
       '    </div>' +
       '    <div class="game-hero-tools">' +
       '      <button class="btn btn-sm btn-outline" id="game-sound-btn" title="Activer ou couper les effets sonores">' + (prefs.sound ? '🔊 Sons activés' : '🔇 Sons coupés') + '</button>' +
@@ -950,7 +987,7 @@
 
       '<section class="home-section">' +
       '  <div class="section-header"><div><h2>Trophées & Badges (' + (exState.badges || []).length + '/' + BADGE_CATALOG.length + ')</h2></div>' +
-      '    <button class="btn btn-ghost btn-sm" id="game-reset-btn" style="color:var(--ink-muted);">Réinitialiser ma progression</button>' +
+      '    ' + resetControlsHtml +
       '  </div>' +
       '  <div class="game-badges-grid">' + badgesHtml + '</div>' +
       '</section>' +
@@ -1080,7 +1117,7 @@
         expectedLine +
         '<div class="game-feedback-exp">' + M().renderRichText(q.explanation || '') + '</div>' +
         '<div class="game-feedback-foot">' +
-        (chObj ? '<button class="btn btn-ghost btn-sm" data-nav="#/cours/' + chObj.level + '/' + chObj.id + '">📖 Revoir le cours : ' + M().escapeHtml(chObj.title.slice(0, 38)) + '</button>' : '<span></span>') +
+        (chObj ? '<button class="btn btn-ghost btn-sm" data-nav="#/cours/' + chObj.level + '/' + chObj.id + '">📖 Revoir le cours : ' + M().escapeHtml(truncateTitle(chObj.title, 42)) + '</button>' : '<span></span>') +
         '  <button class="btn btn-primary" id="game-next-btn">' + nextBtnLabel + '</button>' +
         '</div>' +
         '</div>';
@@ -1095,7 +1132,7 @@
       '  <div class="game-hud-left">' +
       '    <button class="btn btn-ghost btn-sm" id="game-quit-btn">← Carte</button>' +
       '    <div>' +
-      '      <div class="game-hud-lvl">' + (lvl.icon || '🎯') + ' ' + M().escapeHtml(lvl.title) + '</div>' +
+      '      <div class="game-hud-lvl">' + (lvl.icon || '🎯') + ' ' + M().renderMathInline(lvl.title) + '</div>' +
       '      <div class="game-hud-sub">' + qCounter + '</div>' +
       '    </div>' +
       '  </div>' +
@@ -1114,7 +1151,7 @@
       '  <div class="game-q-meta">' +
       '    <div class="badge-row">' +
       '      <span class="tag-chip" style="background:var(--accent-tint);color:var(--accent-deep);border-color:#bfdbfe;font-weight:600;">' + typeLabel + '</span>' +
-      (q.tag ? '<span class="tag-chip">' + M().escapeHtml(q.tag) + '</span>' : '') +
+      (q.tag ? '<span class="tag-chip">' + M().renderMathInline(q.tag) + '</span>' : '') +
       (gState.shieldActive ? '<span class="tag-chip" style="background:#ecfdf5;color:#047857;border-color:#a7f3d0;">🛡️ Bouclier actif</span>' : '') +
       '    </div>' +
       jokersHtml +
@@ -1191,7 +1228,7 @@
       '<div class="game-result-card ' + (gState.won || gState.mode === 'survival' ? 'is-win' : 'is-loss') + '">' +
       (gState.mode === 'campaign' && gState.won ? '<div class="game-result-stars">' + renderStarsHtml(gState.starsEarned) + '</div>' : '<div style="font-size:2.6rem;margin-bottom:0.4rem;">' + (gState.mode === 'survival' ? '⚡' : (gState.won ? '🏆' : '💪')) + '</div>') +
       '  <h1>' + M().escapeHtml(headline) + '</h1>' +
-      '  <p class="game-result-sub">' + M().escapeHtml(subline) + '</p>' +
+      '  <p class="game-result-sub">' + M().renderMathInline(subline) + '</p>' +
 
       '  <div class="game-result-stats">' +
       '    <div class="game-kpi"><span class="game-kpi-val">' + gState.correctCount + (gState.mode === 'survival' ? '' : '/' + totalQ) + '</span><span class="game-kpi-lbl">Bonnes réponses</span></div>' +
@@ -1204,7 +1241,7 @@
 
       '  <div class="game-result-actions">' +
       (gState.mode === 'campaign' && gState.won && nextLvl
-        ? '<button class="btn btn-primary" data-start-level="' + nextLvl.id + '">Niveau suivant : ' + M().escapeHtml(nextLvl.title) + ' →</button>'
+        ? '<button class="btn btn-primary" data-start-level="' + nextLvl.id + '">Niveau suivant : ' + M().renderMathInline(nextLvl.title) + ' →</button>'
         : '') +
       (gState.mode === 'campaign'
         ? '<button class="btn ' + (gState.won && nextLvl ? 'btn-outline' : 'btn-primary') + '" data-start-level="' + lvl.id + '">' + (gState.won ? 'Rejouer ce niveau' : 'Retenter ce niveau ↻') + '</button>'
@@ -1232,6 +1269,7 @@
       cleanup();
       gState.exam = exam;
       gState.screen = 'map';
+      gState.resetConfirming = false;
     }
     if (gState.screen === 'play') return renderPlayScreen();
     if (gState.screen === 'result') return renderResultScreen();
@@ -1247,6 +1285,7 @@
       el.addEventListener('click', function () {
         cleanup();
         gState.screen = 'map';
+        gState.resetConfirming = false;
         window.location.hash = el.getAttribute('data-nav');
       });
     });
@@ -1281,7 +1320,7 @@
       });
     });
 
-    // Start survival / mistakes / reset
+    // Start survival / mistakes / 2-step reset
     var survBtn = container.querySelector('#game-start-survival') || container.querySelector('#game-replay-survival');
     if (survBtn) survBtn.addEventListener('click', function () { startSurvivalMode(exam); });
 
@@ -1290,7 +1329,20 @@
 
     var resetBtn = container.querySelector('#game-reset-btn');
     if (resetBtn) resetBtn.addEventListener('click', function () {
+      gState.resetConfirming = true;
+      rerender();
+    });
+
+    var resetConfirm = container.querySelector('#game-reset-confirm');
+    if (resetConfirm) resetConfirm.addEventListener('click', function () {
       S().resetGameExam(exam);
+      gState.resetConfirming = false;
+      rerender();
+    });
+
+    var resetCancel = container.querySelector('#game-reset-cancel');
+    if (resetCancel) resetCancel.addEventListener('click', function () {
+      gState.resetConfirming = false;
       rerender();
     });
 
@@ -1299,7 +1351,9 @@
     if (quitBtn) quitBtn.addEventListener('click', function () {
       cleanup();
       gState.screen = 'map';
+      gState.resetConfirming = false;
       rerender();
+      scrollToGameTop();
     });
 
     // Play screen bindings

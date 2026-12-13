@@ -166,10 +166,18 @@
   }
 
   function formatInline(s) {
-    return s
-      .replace(/`([^`]+)`/g, '<code style="font-family:var(--font-mono);font-size:0.88em;background:var(--bg-hover);padding:0.1em 0.35em;border-radius:4px;">$1</code>')
+    var inlineCodes = [];
+    s = s.replace(/`([^`]+)`/g, function (_, code) {
+      var idx = inlineCodes.length;
+      inlineCodes.push('<code style="font-family:var(--font-mono);font-size:0.88em;background:var(--bg-hover);padding:0.1em 0.35em;border-radius:4px;">' + code + '</code>');
+      return '\u0000ICODE_' + idx + '\u0000';
+    });
+    s = s
       .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
       .replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
+    return s.replace(/\u0000ICODE_(\d+)\u0000/g, function (_, idx) {
+      return inlineCodes[Number(idx)];
+    });
   }
 
   /**

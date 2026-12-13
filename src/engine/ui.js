@@ -102,7 +102,15 @@
 
     if (route === 'cours') {
       state.view = 'cours';
-      if (segs[1] && levelById(segs[1])) state.level = segs[1];
+      if (segs[1] && levelById(segs[1])) {
+        state.level = segs[1];
+      } else if (segs[1]) {
+        var directCourse = (data().courses || []).find(function (c) { return c.id === segs[1]; });
+        if (directCourse) {
+          state.level = directCourse.level;
+          state.chapterId = directCourse.id;
+        }
+      }
       var lvlCourses = coursesByLevel(state.level);
       if (segs[2] && lvlCourses.some(function (c) { return c.id === segs[2]; })) {
         state.chapterId = segs[2];
@@ -949,7 +957,7 @@
     }
     box.innerHTML = results.map(function (r) {
       return '<button class="search-result-item" data-search-nav="' + M().escapeHtml(r.route) + '">' +
-        '<div><div class="search-result-title">' + M().escapeHtml(r.title) + '</div><div class="search-result-sub">' + M().escapeHtml(r.sub) + '</div></div>' +
+        '<div><div class="search-result-title">' + M().renderMathInline(r.title) + '</div><div class="search-result-sub">' + M().renderMathInline(r.sub) + '</div></div>' +
         '<span class="search-type-pill">' + M().escapeHtml(r.type) + '</span></button>';
     }).join('');
     box.querySelectorAll('[data-search-nav]').forEach(function (btn) {

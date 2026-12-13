@@ -48,7 +48,7 @@
           {
             id: 'gb-1-3', type: 'input', tag: 'Fractions', chapterId: '4e-1',
             prompt: 'Calcule et donne le résultat sous forme de fraction irréductible (ou décimale) : $\\dfrac{3}{4} + \\dfrac{5}{4} \\times \\dfrac{2}{5}$.',
-            placeholder: 'Ex : 5/4 ou 1,25',
+            placeholder: 'Fraction irréductible ou décimal',
             answerDisplay: '$\\dfrac{5}{4}$ (ou $1{,}25$)',
             accept: ['5/4', '1.25', '1,25'],
             numericValue: 1.25,
@@ -74,7 +74,7 @@
           {
             id: 'gb-1-6', type: 'input', tag: 'Division de fractions', chapterId: '4e-1',
             prompt: 'Calcule : $\\dfrac{3}{5} \\div \\dfrac{9}{10}$. (Donne la fraction irréductible.)',
-            placeholder: 'Ex : 2/3',
+            placeholder: 'Fraction irréductible (a/b)',
             answerDisplay: '$\\dfrac{2}{3}$',
             accept: ['2/3'],
             numericValue: 2 / 3,
@@ -130,7 +130,7 @@
           {
             id: 'gb-2-3', type: 'input', tag: 'Partage en lots', chapterId: '3e-1',
             prompt: 'Un pâtissier dispose de $84$ macarons au chocolat et $60$ macarons à la framboise. Il veut faire le **nombre maximal** de boîtes identiques sans reste. Combien de boîtes peut-il faire ?',
-            placeholder: 'Ex : 12',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$12$ boîtes',
             accept: ['12'],
             numericValue: 12,
@@ -156,7 +156,7 @@
           {
             id: 'gb-2-6', type: 'input', tag: 'Fraction irréductible', chapterId: '3e-1',
             prompt: 'Rends irréductible la fraction $\\dfrac{126}{180}$.',
-            placeholder: 'Ex : 7/10',
+            placeholder: 'Fraction irréductible (a/b)',
             answerDisplay: '$\\dfrac{7}{10}$',
             accept: ['7/10', '0.7', '0,7'],
             numericValue: 0.7,
@@ -204,7 +204,7 @@
           {
             id: 'gb-3-2', type: 'input', tag: 'Soldes', chapterId: '3e-4',
             prompt: 'Une veste à $80\\text{ €}$ est soldée à $-30\\,\\%$. Quel est son nouveau prix (en €) ?',
-            placeholder: 'Ex : 56',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$56\\text{ €}$',
             accept: ['56'],
             numericValue: 56,
@@ -222,7 +222,7 @@
           {
             id: 'gb-3-4', type: 'input', tag: 'Vitesse moyenne', chapterId: '4e-6',
             prompt: 'Un train parcourt $180\\text{ km}$ en $1\\text{ h } 30\\text{ min}$. Quelle est sa vitesse moyenne en $\\text{km/h}$ ?',
-            placeholder: 'Ex : 120',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$120\\text{ km/h}$',
             accept: ['120'],
             numericValue: 120,
@@ -240,7 +240,7 @@
           {
             id: 'gb-3-6', type: 'input', tag: 'Échelle', chapterId: '6e-3',
             prompt: 'Sur une carte à l’échelle $\\dfrac{1}{25\\,000}$, deux villages sont séparés de $6\\text{ cm}$. Quelle distance réelle les sépare, **en km** ?',
-            placeholder: 'Ex : 1,5',
+            placeholder: 'Nombre décimal ou fraction',
             answerDisplay: '$1{,}5\\text{ km}$',
             accept: ['1.5', '1,5', '3/2'],
             numericValue: 1.5,
@@ -305,7 +305,7 @@
           {
             id: 'gb-4-4', type: 'input', tag: 'Équation 1er degré', chapterId: '4e-3',
             prompt: 'Résous l’équation : $5x - 7 = 2x + 8$. Quelle est la valeur de $x$ ?',
-            placeholder: 'Ex : 5',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$x = 5$',
             accept: ['5'],
             numericValue: 5,
@@ -339,7 +339,7 @@
           {
             id: 'gb-4-8', type: 'input', tag: 'Programme de calcul', chapterId: '3e-2',
             prompt: 'Programme : « Choisir un nombre $x$, lui ajouter $2$, puis élever le résultat au carré et soustraire $4$. » Quel résultat obtient-on si l’on choisit $x = -5$ ?',
-            placeholder: 'Ex : 5',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$5$',
             accept: ['5'],
             numericValue: 5,
@@ -365,7 +365,7 @@
           {
             id: 'gb-5-1', type: 'input', tag: 'Image', chapterId: '3e-3',
             prompt: 'Soit $f(x) = 2x^2 - 3x + 1$. Calcule l’image de $-2$ par $f$.',
-            placeholder: 'Ex : 15',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$f(-2) = 15$',
             accept: ['15'],
             numericValue: 15,
@@ -375,7 +375,7 @@
           {
             id: 'gb-5-2', type: 'input', tag: 'Antécédent', chapterId: '3e-3',
             prompt: 'Soit $g(x) = 3x - 5$. Quel est l’antécédent de $10$ par $g$ ?',
-            placeholder: 'Ex : 5',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$5$',
             accept: ['5'],
             numericValue: 5,
@@ -416,7 +416,7 @@
           {
             id: 'gb-5-7', type: 'input', tag: 'Coefficient directeur', chapterId: '3e-4',
             prompt: 'Une fonction affine $f$ vérifie $f(1) = 4$ et $f(3) = 10$. Quel est son coefficient directeur $a$ ?',
-            placeholder: 'Ex : 3',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$a = 3$',
             accept: ['3'],
             numericValue: 3,
@@ -449,7 +449,7 @@
           {
             id: 'gb-6-1', type: 'input', tag: 'Hypoténuse', chapterId: '4e-4',
             prompt: 'Le triangle $ABC$ est rectangle en $A$ avec $AB = 6\\text{ cm}$ et $AC = 8\\text{ cm}$. Quelle est la longueur $BC$ (en cm) ?',
-            placeholder: 'Ex : 10',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$10\\text{ cm}$',
             accept: ['10'],
             numericValue: 10,
@@ -459,7 +459,7 @@
           {
             id: 'gb-6-2', type: 'input', tag: 'Côté de l’angle droit', chapterId: '4e-4',
             prompt: 'Le triangle $DEF$ est rectangle en $D$ avec $EF = 13\\text{ cm}$ et $DE = 5\\text{ cm}$. Quelle est la longueur $DF$ (en cm) ?',
-            placeholder: 'Ex : 12',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$12\\text{ cm}$',
             accept: ['12'],
             numericValue: 12,
@@ -507,7 +507,7 @@
           {
             id: 'gb-6-8', type: 'input', tag: 'Triangle rectangle', chapterId: '4e-4',
             prompt: 'Un écran rectangulaire mesure $16\\text{ cm}$ de large sur $12\\text{ cm}$ de haut. Quelle est la longueur de sa diagonale (en cm) ?',
-            placeholder: 'Ex : 20',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$20\\text{ cm}$',
             accept: ['20'],
             numericValue: 20,
@@ -533,7 +533,7 @@
           {
             id: 'gb-7-1', type: 'input', tag: 'Thalès direct', chapterId: '3e-5',
             prompt: 'Dans un triangle $ABC$, $M \\in [AB]$, $N \\in [AC]$ et $(MN) \\parallel (BC)$. On donne $AM = 3$, $AB = 9$ et $BC = 12$. Quelle est la longueur $MN$ ?',
-            placeholder: 'Ex : 4',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$MN = 4$',
             accept: ['4'],
             numericValue: 4,
@@ -551,7 +551,7 @@
           {
             id: 'gb-7-3', type: 'input', tag: 'Piège Volume $k^3$', chapterId: '3e-7',
             prompt: 'Un cube a un volume de $10\\text{ cm}^3$. On double toutes ses arêtes ($k = 2$). Quel est le nouveau volume (en $\\text{cm}^3$) ?',
-            placeholder: 'Ex : 80',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$80\\text{ cm}^3$',
             accept: ['80'],
             numericValue: 80,
@@ -576,7 +576,7 @@
           {
             id: 'gb-7-6', type: 'input', tag: 'Configuration papillon', chapterId: '3e-5',
             prompt: 'Les droites $(AB)$ et $(CD)$ se coupent en $O$ avec $(AC) \\parallel (BD)$. On a $OA = 4$, $OB = 6$ et $OC = 5$. Calcule $OD$.',
-            placeholder: 'Ex : 7,5',
+            placeholder: 'Nombre décimal ou fraction',
             answerDisplay: '$OD = 7{,}5$',
             accept: ['7.5', '7,5', '15/2'],
             numericValue: 7.5,
@@ -625,7 +625,7 @@
           {
             id: 'gb-8-2', type: 'input', tag: 'Calcul trigo', chapterId: '3e-6',
             prompt: 'Dans un triangle $ABC$ rectangle en $A$, on a $BC = 10\\text{ cm}$ et $\\widehat{ABC} = 60^\\circ$. Sachant que $\\cos(60^\\circ) = 0{,}5$, combien mesure $AB$ (en cm) ?',
-            placeholder: 'Ex : 5',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$AB = 5\\text{ cm}$',
             accept: ['5'],
             numericValue: 5,
@@ -658,7 +658,7 @@
           {
             id: 'gb-8-6', type: 'input', tag: 'Conversion volume', chapterId: '6e-5',
             prompt: 'Un aquarium a un volume de $45\\text{ dm}^3$. Combien de **litres** d’eau peut-il contenir ?',
-            placeholder: 'Ex : 45',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$45\\text{ L}$',
             accept: ['45'],
             numericValue: 45,
@@ -700,7 +700,7 @@
           {
             id: 'gb-9-1', type: 'input', tag: 'Médiane', chapterId: '3e-8',
             prompt: 'Voici les notes d’un élève : $14$ ; $8$ ; $16$ ; $11$ ; $19$. Quelle est la **médiane** de cette série ?',
-            placeholder: 'Ex : 14',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$14$',
             accept: ['14'],
             numericValue: 14,
@@ -710,7 +710,7 @@
           {
             id: 'gb-9-2', type: 'input', tag: 'Étendue', chapterId: '3e-8',
             prompt: 'Pour la série de températures : $-3\\,^\\circ\\text{C}$ ; $4\\,^\\circ\\text{C}$ ; $12\\,^\\circ\\text{C}$ ; $7\\,^\\circ\\text{C}$, quelle est l’**étendue** ?',
-            placeholder: 'Ex : 15',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$15\\,^\\circ\\text{C}$',
             accept: ['15'],
             numericValue: 15,
@@ -720,7 +720,7 @@
           {
             id: 'gb-9-3', type: 'input', tag: 'Probabilité simple', chapterId: '3e-8',
             prompt: 'Une urne contient $3$ boules rouges, $5$ bleues et $2$ vertes. On tire une boule au hasard. Quelle est la probabilité de tirer une boule rouge ? (En décimal ou fraction)',
-            placeholder: 'Ex : 0,3 ou 3/10',
+            placeholder: 'Fraction irréductible ou décimal',
             answerDisplay: '$\\dfrac{3}{10} = 0{,}3$',
             accept: ['3/10', '0.3', '0,3'],
             numericValue: 0.3,
@@ -730,7 +730,7 @@
           {
             id: 'gb-9-4', type: 'input', tag: 'Événement contraire', chapterId: '3e-8',
             prompt: 'La probabilité qu’il pleuve demain est $0{,}35$. Quelle est la probabilité qu’il ne pleuve **pas** ?',
-            placeholder: 'Ex : 0,65',
+            placeholder: 'Nombre décimal ou fraction',
             answerDisplay: '$0{,}65$',
             accept: ['0.65', '0,65', '13/20'],
             numericValue: 0.65,
@@ -764,7 +764,7 @@
           {
             id: 'gb-9-8', type: 'input', tag: 'Médiane paire', chapterId: '3e-8',
             prompt: 'Quelle est la médiane de la série ordonnée : $6$ ; $9$ ; $12$ ; $15$ ?',
-            placeholder: 'Ex : 10,5',
+            placeholder: 'Nombre décimal ou fraction',
             answerDisplay: '$10{,}5$',
             accept: ['10.5', '10,5', '21/2'],
             numericValue: 10.5,
@@ -799,7 +799,7 @@
           {
             id: 'gb-10-2', type: 'input', tag: 'Boss · Algèbre', chapterId: '3e-2',
             prompt: 'Calcule mentalement grâce à $a^2 - b^2$ : $101^2 - 99^2$.',
-            placeholder: 'Ex : 400',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$400$',
             accept: ['400'],
             numericValue: 400,
@@ -824,7 +824,7 @@
           {
             id: 'gb-10-5', type: 'input', tag: 'Boss · Espace', chapterId: '3e-7',
             prompt: 'On réduit une pyramide de volume $54\\text{ cm}^3$ par une homothétie de rapport $k = \\dfrac{1}{3}$. Quel est le volume de la petite pyramide (en $\\text{cm}^3$) ?',
-            placeholder: 'Ex : 2',
+            placeholder: 'Ta réponse (nombre entier)',
             answerDisplay: '$2\\text{ cm}^3$',
             accept: ['2'],
             numericValue: 2,
@@ -850,7 +850,7 @@
           {
             id: 'gb-10-8', type: 'input', tag: 'Boss · Probabilités', chapterId: '3e-8',
             prompt: 'Dans un sac, il y a $4$ jetons noirs et $6$ blancs. On tire un jeton, on le **remet**, puis on en tire un second. Quelle est la probabilité de tirer **deux jetons noirs** ? (En décimal ou fraction)',
-            placeholder: 'Ex : 0,16 ou 4/25',
+            placeholder: 'Fraction irréductible ou décimal',
             answerDisplay: '$\\dfrac{4}{25} = 0{,}16$',
             accept: ['4/25', '0.16', '0,16', '16/100'],
             numericValue: 0.16,
